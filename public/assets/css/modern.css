@@ -290,9 +290,6 @@ a:hover {
 .small-box-footer i {
     float:right;
     margin-top:3px}
-.yogintra-app #pwa-install-btn {
-    background:var(--yi-teal)}
-
 body.yogintra-login {
     min-height:100vh;
     display:grid;
@@ -525,7 +522,7 @@ body.yogintra-login {
     .yogintra-app .card-header .filter > div { flex: 0 0 100%; width: 100%; min-width: 0; }
     .yogintra-app .card-header .filter input[type=date] { width: 100%; min-width: 0; }
 }
-.filter-from-label { display: none; }
+.filter-from-label { display: block; }
 @media (max-width: 600px) {
     .yogintra-app .card-header .filter .filter-from-label { display: block; }
     .yogintra-app .card-header .filter label { flex: 0 0 34px; }

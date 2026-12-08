@@ -73,25 +73,6 @@
         </aside>
     </div>
 
-    <!-- PWA install button (will be shown when browser fires beforeinstallprompt) -->
-    <style>
-        #pwa-install-btn {
-            position: fixed;
-            right: 16px;
-            bottom: 90px;
-            z-index: 1050;
-            display: none;
-            border: none;
-            background: #0d6efd;
-            color: #fff;
-            padding: 10px 14px;
-            border-radius: 8px;
-            box-shadow: 0 4px 12px rgba(13,110,253,0.2);
-            cursor: pointer;
-        }
-    </style>
-    <button id="pwa-install-btn" aria-hidden="true">Install app</button>
-
     <!-- Scripts -->
     <script src="{{ asset('assets/plugins/jquery/jquery.min.js') }}"></script>
     <!-- jQuery UI 1.11.4 -->
@@ -147,36 +128,6 @@
             });
         }
         
-        // beforeinstallprompt handling for a custom install button
-        (function () {
-            let deferredPrompt;
-            const installBtn = document.getElementById('pwa-install-btn');
-
-            window.addEventListener('beforeinstallprompt', (e) => {
-                // Prevent the mini-infobar from appearing on mobile
-                e.preventDefault();
-                deferredPrompt = e;
-                // Show the install button
-                installBtn.style.display = 'block';
-                installBtn.setAttribute('aria-hidden', 'false');
-            });
-
-            installBtn.addEventListener('click', async () => {
-                if (!deferredPrompt) return;
-                deferredPrompt.prompt();
-                const choiceResult = await deferredPrompt.userChoice;
-                // Hide the install button after user choice
-                installBtn.style.display = 'none';
-                deferredPrompt = null;
-                console.log('User install choice:', choiceResult.outcome);
-            });
-
-            // Optionally hide the button on appinstalled
-            window.addEventListener('appinstalled', () => {
-                installBtn.style.display = 'none';
-                console.log('PWA installed');
-            });
-        })();
     </script>
 </body>
 
