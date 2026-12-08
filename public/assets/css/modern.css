@@ -522,8 +522,14 @@ body.yogintra-login {
     .chart-summary { gap: 16px; }
     .yogintra-app .card-header > .row { width: 100%; margin-inline: 0 !important; }
     .yogintra-app .card-header .filter { width: 100%; gap: 12px; }
-    .yogintra-app .card-header .filter > div { flex: 1 1 140px; }
+    .yogintra-app .card-header .filter > div { flex: 0 0 100%; width: 100%; min-width: 0; }
     .yogintra-app .card-header .filter input[type=date] { width: 100%; min-width: 0; }
+}
+.filter-from-label { display: none; }
+@media (max-width: 600px) {
+    .yogintra-app .card-header .filter .filter-from-label { display: block; }
+    .yogintra-app .card-header .filter label { flex: 0 0 34px; }
+    .yogintra-app .card-header .filter input[type=date] { flex: 1 1 0; width: 0; }
 }
 /* Override the legacy percentage sidebar offset and active-link color. */
 .yogintra-app .sidebar-light-primary .nav-sidebar > .nav-item > .nav-link.active,
