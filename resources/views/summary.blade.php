@@ -140,7 +140,6 @@
                     createDataTable("example1", '', '');
                 }
                 $('td').css('text-align', 'center');
-                $('.buttons-pdf, .buttons-csv').css('height', '33px');
             })
             .catch(function(err) {
                 console.log(err);

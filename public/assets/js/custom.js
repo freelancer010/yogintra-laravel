@@ -104,7 +104,9 @@ $(function () {
 });
 
 function createDataTable(table_id, jsonData, cols, ord = 0) {
-    $('#' + table_id).DataTable().clear().destroy();
+    if ($.fn.dataTable.isDataTable('#' + table_id)) {
+        $('#' + table_id).DataTable().clear().destroy();
+    }
     if (jsonData.length > 0) {
         $('#' + table_id).DataTable({
             data: jsonData,
@@ -120,7 +122,10 @@ function createDataTable(table_id, jsonData, cols, ord = 0) {
             autoWidth: false,
             responsive: true,
             dom: 'Bfrtip',
-            buttons: ['csv', 'pdf'],
+            buttons: [
+                { extend: 'csv', className: 'btn-sm table-export-button' },
+                { extend: 'pdf', className: 'btn-sm table-export-button' }
+            ],
             columnDefs: [{
                 targets: 0,
                 className: "text-left"
@@ -139,17 +144,67 @@ function createDataTable(table_id, jsonData, cols, ord = 0) {
     }
 }
 
+const tableLoadStates = new WeakMap();
+
+function beginTableLoad(target) {
+    if (!target) return () => {};
+    const host = target.tagName === 'TABLE' ? (target.closest('.card-body') || target.parentElement) : target;
+    let state = tableLoadStates.get(host);
+    if (!state) {
+        state = { pending: 0, failed: false };
+        tableLoadStates.set(host, state);
+    }
+    if (state.pending === 0) {
+        state.failed = false;
+        host.querySelectorAll('.table-load-error').forEach(element => element.remove());
+        const loader = document.createElement('div');
+        loader.className = 'table-loading-indicator';
+        loader.setAttribute('role', 'status');
+        loader.innerHTML = '<span class="table-loading-spinner" aria-hidden="true"></span><span>Loading records…</span>';
+        host.append(loader);
+        state.loader = loader;
+        host.classList.add('is-table-loading');
+        host.setAttribute('aria-busy', 'true');
+    }
+    state.pending++;
+    let finished = false;
+    return (failed = false) => {
+        if (finished) return;
+        finished = true;
+        state.failed = state.failed || failed;
+        if (--state.pending > 0) return;
+        state.loader.remove();
+        host.classList.remove('is-table-loading');
+        host.setAttribute('aria-busy', 'false');
+        if (state.failed) {
+            const error = document.createElement('p');
+            error.className = 'table-load-error';
+            error.setAttribute('role', 'alert');
+            error.textContent = 'Records could not be loaded. Please try again or refresh the page.';
+            host.prepend(error);
+        }
+    };
+}
+
+// Admin's user table loads as an HTML fragment rather than through ajaxCallData.
+$.ajaxPrefilter((options, originalOptions, xhr) => {
+    const path = new URL(options.url, window.location.href).pathname.replace(/\/$/, '');
+    if (path.endsWith('/admin/list_data')) {
+        const finish = beginTableLoad(document.querySelector('.data_container'));
+        xhr.always(() => setTimeout(() => finish(xhr.status < 200 || xhr.status >= 300), 0));
+    }
+});
+
 function ajaxCallData(url, param, method) {
+    const finish = beginTableLoad(document.getElementById('example1'));
     return new Promise((resolve, reject) => {
         $.ajax({
             type: method,
             url: url,
             data: param,
-            beforeSend: function () {
-                $('.overlay').removeClass('hidden');
-            },
-            complete: function () {
-                $('.overlay').addClass('hidden');
+            complete: function (xhr, status) {
+                // Let the promise's table-rendering callback finish first.
+                setTimeout(() => finish(!['success', 'notmodified', 'nocontent'].includes(status)), 0);
             },
             success: resolve,
             error: reject

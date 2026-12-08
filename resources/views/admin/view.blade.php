@@ -40,9 +40,6 @@
 
     //------------------------------------------------------------------
     function filter_data() {
-        $('.data_container').html(
-            '<div class="text-center"><img src="{{ asset('assets/front/css/lightbox/loading.gif') }}"/></div>'
-        );
 
         $.post(
             "{{ url('admin/filterdata') }}",
@@ -56,9 +53,6 @@
     }
     //------------------------------------------------------------------
     function load_records() {
-        $('.data_container').html(
-            '<div class="text-center"><img src="{{ asset('assets/front/css/lightbox/loading.gif') }}"/></div>'
-        );
 
         $('.data_container').load("{{ url('admin/list_data') }}");
     }

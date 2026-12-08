@@ -170,7 +170,6 @@
                 } else {
                     createDataTable("example1", '', '');
                 }
-                $('.buttons-pdf, .buttons-csv').css('height', '33px');
             })
             .catch(function(err) {
                 console.log(err);

@@ -126,7 +126,7 @@
     <script src="{{ asset('assets/plugins/summernote/summernote-bs4.min.js') }}"></script>
 
     <!-- Custom Scripts -->
-    <script src="{{ asset('assets/js/custom.js') }}"></script>
+    <script src="{{ asset('assets/js/custom.js') }}?v={{ filemtime(public_path('assets/js/custom.js')) }}"></script>
 
     <script src="{{ asset('assets/js/modern.js') }}?v={{ filemtime(public_path('assets/js/modern.js')) }}"></script>
     @yield('scripts')

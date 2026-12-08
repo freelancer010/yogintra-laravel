@@ -23,7 +23,7 @@
   <!-- Main content -->
   <section class="content">
     <div class="container-fluid">
-      <div class="dashboard-intro"><div><div class="eyebrow">YOUR DAILY OVERVIEW</div><h2>Welcome back{{ session('fullName') ? ', ' . explode(' ', trim(session('fullName')))[0] : '' }}.</h2><p>Your community, connections, and progress in one place.</p></div><div class="intro-mark" aria-hidden="true">y</div></div>
+      <div class="dashboard-intro"><div><div class="eyebrow">YOUR DAILY OVERVIEW</div><h2>Welcome back{{ session('fullName') ? ', ' . explode(' ', trim(session('fullName')))[0] : '' }}.</h2><p>Your community, connections, and progress in one place.</p></div><div class="intro-mark"><img src="{{ asset('assets/img/logo.png') }}" alt="YogIntra"></div></div>
       <div id="dashboard-status" class="dashboard-status" role="status" aria-live="polite">Loading your overview...</div>
       <div class="row justify-content-center">
 

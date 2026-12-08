@@ -217,7 +217,6 @@
 
     });
 
-    $('.buttons-pdf, .buttons-csv').css('height', '33px');
 
 
     let change_status = (id) => {

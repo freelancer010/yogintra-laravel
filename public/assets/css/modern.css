@@ -243,10 +243,13 @@ a:hover {
     color:var(--yi-muted);
     font-size:13px}
 .intro-mark {
-    font:italic 64px Georgia,serif;
-    color:var(--yi-gold);
-    padding-inline:20px;
-    opacity:.65}
+    flex:0 0 auto;
+    padding-inline:20px}
+.intro-mark img {
+    display:block;
+    width:180px;
+    height:64px;
+    object-fit:contain}
 
 .yogintra-app .small-box {
     background:white!important;
@@ -561,3 +564,38 @@ body.yogintra-login {
 .yogintra-app .nav-sidebar .nav-treeview { max-width: 100%; min-width: 0; }
 
 .navbar-user-trigger { display: flex; align-items: center; gap: 10px; border: 0; padding: 0; background: transparent; color: inherit; text-align: left; cursor: pointer; }
+
+/* Native menu scrolling keeps AdminLTE's scroll wrapper out of the sidebar. */
+.yogintra-app .main-sidebar {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+}
+.yogintra-app .workspace-brand { flex: 0 0 100px; }
+.workspace-sidebar-menu {
+    flex: 1 1 auto;
+    min-height: 0;
+    min-width: 0;
+    padding: 0 16px 24px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior-y: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #9db6ad transparent;
+}
+.workspace-sidebar-menu > nav { margin-top: 20px !important; }
+.workspace-sidebar-menu .nav-sidebar,
+.workspace-sidebar-menu .nav-treeview,
+.workspace-sidebar-menu .nav-item { min-width: 0; max-width: 100%; box-sizing: border-box; }
+.workspace-sidebar-menu::-webkit-scrollbar { width: 6px; }
+.workspace-sidebar-menu::-webkit-scrollbar-thumb { background: #9db6ad; border-radius: 6px; }
+/* Localized data loaders cover the table and its toolbar until rendering ends. */
+.yogintra-app .is-table-loading { position: relative; min-height: 180px; }
+.table-loading-indicator { position: absolute; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center; gap: 10px; background: rgba(255,255,255,.94); color: var(--yi-teal); font-size: 13px; border-radius: 8px; cursor: progress; }
+.table-loading-spinner { width: 22px; height: 22px; border: 2px solid var(--yi-line); border-top-color: var(--yi-teal); border-radius: 50%; animation: table-loading-spin .8s linear infinite; }
+.table-load-error { margin: 0 0 16px; padding: 12px 14px; border: 1px solid #e5bbb3; border-radius: 6px; color: #9a3e36; background: #faeeeb; font-size: 12px; }
+@keyframes table-loading-spin { to { transform: rotate(360deg); } }
+.yogintra-app .dataTables_wrapper .dt-buttons { display: inline-flex; width: auto; max-width: 100%; gap: 6px; flex-wrap: wrap; }
+.yogintra-app .dataTables_wrapper .dt-buttons > .btn { flex: 0 0 auto !important; width: auto !important; min-width: 52px; min-height: 30px; height: 30px; padding: 5px 12px; font-size: 11px; line-height: 18px; margin: 0; border-radius: 5px !important; }

@@ -186,7 +186,6 @@
                         }
                     ]
                     createDataTable("example1", response, cols);
-                    $('.buttons-pdf, .buttons-csv').css('height', '33px');
 
                 } else {
                     createDataTable("example1", '', '');

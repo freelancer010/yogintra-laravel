@@ -1,6 +1,6 @@
 <aside class="main-sidebar sidebar-light-primary" aria-label="Main navigation">
     <a href="{{ route('dashboard') }}" class="brand-link workspace-brand"><img src="{{ asset('assets/img/logo.png') }}" alt="YogIntra"><span>TEAM WORKSPACE</span></a>
-    <div class="sidebar">
+    <div class="workspace-sidebar-menu" tabindex="0" aria-label="Scrollable sidebar menu">
         <!-- Sidebar Menu -->
         <nav class="mt-2">
             <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
