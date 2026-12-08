@@ -34,6 +34,7 @@
                                         </button>
                                     </div>
                                     <div class="d-flex mr-1 align-items-center">
+                                        <label for="fromDate" class="filter-from-label text-muted">From</label>
                                         <input style="height: 32px;" type="date" class="form-control mr-3" id="fromDate" max="{{ date('Y-m-d') }}">
                                     </div>
                                     <div class="d-flex align-items-center">
