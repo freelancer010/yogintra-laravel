@@ -100,8 +100,7 @@
                 endDate
             }, 'POST')
             .then(function(resp) {
-                if (resp.success == 1) {
-                    const response = resp.data;
+                    const response = resp.data || [];
                     const cols = [{
                             data: "id"
                         },
@@ -154,10 +153,7 @@
                             }
                         }
                     ];
-                    createDataTable("example1", response, cols);
-                } else {
-                    createDataTable("example1", '', '');
-                }
+                    createDataTable("example1", response, cols, 0, { deferRender: true, reuse: true });
             })
             .catch(function(err) {
                 console.log(err);

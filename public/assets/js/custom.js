@@ -30,7 +30,7 @@ $(document).ready(function () {
     });
 
     // Load countries on page load
-    getCountries();
+    if ($('.countries').length) getCountries();
 
     // Event listener for country dropdown
     $('.countries').on('change', function () {
@@ -103,13 +103,22 @@ $(function () {
     $('button#DeleteRow').hide();
 });
 
-function createDataTable(table_id, jsonData, cols, ord = 0) {
+function createDataTable(table_id, jsonData, cols, ord = 0, options = {}) {
+    const { reuse = false, ...tableOptions } = options;
+    const rows = Array.isArray(jsonData) ? jsonData : [];
     if ($.fn.dataTable.isDataTable('#' + table_id)) {
+        if (reuse) {
+            const table = $('#' + table_id).DataTable();
+            table.clear();
+            table.rows.add(rows);
+            table.draw();
+            return;
+        }
         $('#' + table_id).DataTable().clear().destroy();
     }
-    if (jsonData.length > 0) {
+    if (rows.length > 0 || reuse) {
         $('#' + table_id).DataTable({
-            data: jsonData,
+            data: rows,
             columns: cols,
             order: [
                 [ord, 'desc']
@@ -129,7 +138,8 @@ function createDataTable(table_id, jsonData, cols, ord = 0) {
             columnDefs: [{
                 targets: 0,
                 className: "text-left"
-            }]
+            }],
+            ...tableOptions
         });
     } else {
         $('#' + table_id).DataTable({

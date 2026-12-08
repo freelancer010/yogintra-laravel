@@ -11,8 +11,8 @@ class Element {
     closest(){return this.parentElement;}
 }
 const body=new Element(); const table=new Element('TABLE');body.append(table);
-let request, prefilter, created;
-const $ = () => ({DataTable(options){if(options)created=options;return {clear(){return this;},destroy(){}};}});
+let request, prefilter, created, reusedRows, draws = 0;
+const $ = () => ({DataTable(options){if(options)created=options;return {clear(){return this;},destroy(){},rows:{add(rows){reusedRows=rows;}},draw(){draws++;}};}});
 $.fn={dataTable:{isDataTable:()=>false}};
 $.ajaxPrefilter=callback=>{prefilter=callback;};
 $.ajax=options=>{request=options;};
@@ -43,6 +43,10 @@ retry();retry();assert.equal(body.attrs['aria-busy'],'false');
     vm.runInContext('createDataTable("example1", [{id:1}], [{data:"id"}])',context);
     assert.equal(created.buttons.length,2);
     assert.equal(created.buttons[0].className,'btn-sm table-export-button');
+    $.fn.dataTable.isDataTable=()=>true;
+    vm.runInContext('createDataTable("example1", [], [{data:"id"}], 0, {reuse:true,deferRender:true})',context);
+    assert.equal(reusedRows.length,0);
+    assert.equal(draws,1);
     let adminComplete;
     prefilter({url:'/admin/list_data'}, {}, {status:200,always(callback){adminComplete=callback;}});
     assert.equal(body.attrs['aria-busy'],'true');adminComplete();

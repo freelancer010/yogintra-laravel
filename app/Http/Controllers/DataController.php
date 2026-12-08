@@ -14,15 +14,20 @@ class DataController extends Controller
 
     public function allData(Request $request)
     {
+        $filters = $request->validate([
+            'startDate' => ['nullable', 'date_format:Y-m-d'],
+            'endDate' => array_filter(['nullable', 'date_format:Y-m-d', $request->filled('startDate') ? 'after_or_equal:startDate' : null]),
+        ]);
         $query = DB::table('leads')
+            ->select(['id', 'name', 'number', 'country', 'state', 'city', 'class_type', 'created_date', 'status'])
             ->whereIn('status', [1, 2, 3, 4, 5]);
 
         if ($request->startDate) {
-            $query->whereDate('created_date', '>=', $request->startDate);
+            $query->where('created_date', '>=', $filters['startDate']);
         }
 
         if ($request->endDate) {
-            $query->whereDate('created_date', '<=', $request->endDate);
+            $query->where('created_date', '<', \Carbon\Carbon::parse($filters['endDate'])->addDay()->toDateString());
         }
 
         $leads = $query->orderBy('created_date', 'desc')->get()->toArray();
@@ -31,18 +36,16 @@ class DataController extends Controller
             $item->class_type = $this->sanitizeClassType($item->class_type ?? '');
         }
 
-        $yoga = DB::table('yoga')->orderBy('created_date', 'desc')->get();
-
         if (count($leads) > 0) {
             return response()->json([
                 'success' => 1,
                 'data' => $leads,
-                'yoga' => $yoga
             ]);
         }
 
         return response()->json([
             'success' => 0,
+            'data' => [],
             'message' => 'No data found!'
         ]);
     }
